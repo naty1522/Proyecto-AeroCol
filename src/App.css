@@ -1,0 +1,466 @@
+:root {
+  --color-brand: #0284c7;
+  --color-brand-dark: #0369a1;
+  --color-brand-soft: #eff6ff;
+  --color-brand-border: #bfdbfe;
+  --color-header-start: #0284c7;
+  --color-header-end: #5269b0;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+  --color-border: #dbe4ee;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f8fafc;
+  --color-success: #0f766e;
+}
+
+main {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.header {
+  background: linear-gradient(
+    135deg,
+    var(--color-header-start),
+    var(--color-header-end)
+  );
+  color: #ffffff;
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.header p {
+  margin: 8px 0 0;
+  opacity: 0.9;
+}
+
+.selector {
+  margin: 0 0 24px;
+  padding: 24px;
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.contenido-principal {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 24px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+.panel-vuelos {
+  min-width: 0;
+}
+
+.selector h2 {
+  margin: 0 0 16px;
+  font-size: 1.3rem;
+}
+
+.ruta {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  font-weight: 600;
+  color: var(--color-muted);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+.campo select,
+.orden-control select {
+  color: #475569;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-soft);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+.campo select {
+  margin-top: 6px;
+  padding: 10px;
+  font-size: 1rem;
+}
+
+.campo select:focus-visible,
+.orden-control select:focus-visible {
+  outline: 3px solid var(--color-brand-border);
+  outline-offset: 2px;
+}
+
+.campo select option,
+.orden-control select option {
+  color: #475569;
+  background: #ffffff;
+}
+
+.flecha {
+  font-size: 1.4rem;
+  padding-bottom: 8px;
+  color: var(--color-brand);
+}
+
+.selector button {
+  margin-top: 16px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-soft);
+  cursor: pointer;
+}
+
+.selector button:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.selector button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lista {
+  margin: 0 0 24px;
+}
+
+.lista h2 {
+  font-size: 1.1rem;
+}
+
+.orden-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 12px 0;
+  font-weight: 600;
+  color: var(--color-muted);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+.orden-control select {
+  padding: 8px 10px;
+  font: inherit;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 400;
+}
+
+.lista ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.tarjeta {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.tarjeta:hover {
+  border-color: var(--color-brand);
+}
+
+.tarjeta:focus-visible {
+  outline: 3px solid var(--color-brand-border);
+  outline-offset: 2px;
+}
+
+.tarjeta.seleccionada {
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+}
+
+.tarjeta strong {
+  color: var(--color-brand-dark);
+}
+
+.etiqueta-seleccion {
+  color: var(--color-brand-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.mensaje {
+  margin: 24px 0;
+  padding: 12px;
+  text-align: center;
+  color: #475569;
+  background: var(--color-brand-soft);
+  border: 1px solid var(--color-brand-border);
+  border-radius: 8px;
+}
+
+.reserva {
+  margin: 0 0 24px;
+  padding: 24px;
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.reserva h2 {
+  margin: 0 0 16px;
+  font-size: 1.3rem;
+}
+
+.reserva-vuelo {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: var(--color-brand-soft);
+  border-radius: 8px;
+}
+
+.formulario-reserva {
+  display: grid;
+  gap: 16px;
+}
+
+.reserva-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.reserva-campo input,
+.reserva-campo select {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.pasajeros-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+}
+
+.pasajeros-control button {
+  width: 40px;
+  height: 40px;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-soft);
+  cursor: pointer;
+}
+
+.pasajeros-control button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pasajeros-control output {
+  min-width: 24px;
+  text-align: center;
+}
+
+.reserva-clases {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.reserva-clases legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.clases-opciones {
+  display: grid;
+  gap: 10px;
+}
+
+.clase-opcion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.clase-opcion input {
+  accent-color: var(--color-brand);
+}
+
+.reserva-total {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.1rem;
+  text-align: right;
+}
+
+.reserva-boton {
+  padding: 12px 16px;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-brand);
+  cursor: pointer;
+}
+
+.reserva-boton:hover:not(:disabled) {
+  background: var(--color-brand-dark);
+}
+
+.reserva-boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reserva-total strong {
+  color: var(--color-success);
+}
+
+.reserva-confirmacion {
+  margin: 0;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.mis-reservas {
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 24px;
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.mis-reservas h2 {
+  margin: 0 0 16px;
+  font-size: 1.3rem;
+}
+
+.reservas-vacias {
+  margin: 0;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.reservas-lista {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reservas-lista-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-color: #dbe4ee #f8fafc;
+  scrollbar-width: thin;
+}
+
+.reservas-lista-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.reservas-lista-scroll::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+.reservas-lista-scroll::-webkit-scrollbar-thumb {
+  background: #dbe4ee;
+  border: 2px solid #f8fafc;
+  border-radius: 999px;
+}
+
+.reservas-lista-scroll:focus-visible {
+  outline: 3px solid var(--color-brand-border);
+  outline-offset: 3px;
+}
+
+.reserva-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.reserva-detalles {
+  display: grid;
+  gap: 4px;
+}
+
+.reserva-eliminar {
+  flex: 0 0 auto;
+  padding: 8px;
+  font-size: 1.1rem;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff7f7;
+  cursor: pointer;
+}
+
+.reserva-eliminar:hover {
+  background: #fee2e2;
+}
+
+.footer {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  margin-top: auto;
+  text-align: center;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 16px;
+}
+
+@media (max-width: 800px) {
+  .contenido-principal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
